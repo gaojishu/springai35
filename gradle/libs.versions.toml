@@ -1,0 +1,23 @@
+[versions]
+spring-boot="4.0.3"
+jackson="3.0.4"
+jsr310 = "3.0.0-rc2"
+jooq="3.20.11"
+flyway = "11.20.3"
+postgresql = "42.7.10"
+
+[libraries]
+jackson-databind = { group = "tools.jackson.core", name = "jackson-databind", version.ref = "jackson" }
+jackson-module-kotlin = { group = "tools.jackson.module", name = "jackson-module-kotlin", version.ref = "jackson" }
+jackson-datatype-jsr310 = { group = "tools.jackson.datatype", name = "jackson-datatype-jsr310", version.ref = "jsr310" }
+
+postgresql = { group = "org.postgresql", name = "postgresql", version.ref = "postgresql" }
+
+jooq-codegen = { group = "org.jooq", name = "jooq-codegen", version.ref = "jooq" }
+jooq-meta = { group = "org.jooq", name = "jooq-meta", version.ref = "jooq" }
+jooq-codegen-gradle = { group = "org.jooq", name = "jooq-codegen-gradle", version.ref = "jooq" }
+
+flyway-gradle-plugin = { group = "org.flywaydb", name = "flyway-gradle-plugin", version.ref = "flyway"}
+flyway-database-postgresql = { group = "org.flywaydb", name = "flyway-database-postgresql", version.ref = "flyway"}
+
+
