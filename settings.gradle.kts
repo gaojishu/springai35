@@ -1,10 +1,18 @@
 rootProject.name = "demo"
-dependencyResolutionManagement {
+pluginManagement {
     repositories {
+        maven { url = uri("https://maven.aliyun.com/repository/public") }
+        gradlePluginPortal()
         mavenCentral()
     }
-
+    plugins {
+        kotlin("jvm") version "1.9.25"
+        kotlin("plugin.spring") version "1.9.25"
+        id("org.springframework.boot") version "3.5.12"
+        id("io.spring.dependency-management") version "1.1.7"
+    }
 }
-include(":api:admin")
-include(":common:captcha")
-include(":common:redis")
+
+include(":chat-agent")
+include(":domain")
+include(":infrastructure")

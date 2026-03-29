@@ -1,15 +1,15 @@
 [versions]
-spring-boot="4.0.3"
-jackson="3.0.4"
-jsr310 = "3.0.0-rc2"
+spring-boot="3.5.12"
+jackson="2.19.4"
+jsr310 = "2.19.4"
 jooq="3.20.11"
-flyway = "11.20.3"
+flyway = "12.1.0"
 postgresql = "42.7.10"
 
 [libraries]
-jackson-databind = { group = "tools.jackson.core", name = "jackson-databind", version.ref = "jackson" }
-jackson-module-kotlin = { group = "tools.jackson.module", name = "jackson-module-kotlin", version.ref = "jackson" }
-jackson-datatype-jsr310 = { group = "tools.jackson.datatype", name = "jackson-datatype-jsr310", version.ref = "jsr310" }
+jackson-databind = { group = "com.fasterxml.jackson.core", name = "jackson-databind", version.ref = "jackson" }
+jackson-module-kotlin = { group = "com.fasterxml.jackson.module", name = "jackson-module-kotlin", version.ref = "jackson" }
+jackson-datatype-jsr310 = { group = "com.fasterxml.jackson.datatype", name = "jackson-datatype-jsr310", version.ref = "jsr310" }
 
 postgresql = { group = "org.postgresql", name = "postgresql", version.ref = "postgresql" }
 

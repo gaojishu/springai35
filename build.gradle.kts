@@ -1,34 +1,49 @@
+//根目录 build.gradle.kts
 plugins {
-	kotlin("jvm") version "1.9.25" apply false
-	kotlin("plugin.spring") version "1.9.25" apply false
-	id("org.springframework.boot") version "3.5.11" apply false
-	id("io.spring.dependency-management") version "1.1.7" apply false
+	kotlin("jvm") apply false
+	kotlin("plugin.spring") apply false
+	id("org.springframework.boot") apply false
+	id("io.spring.dependency-management") apply false
 }
-
-group = "com.example"
-version = "0.0.1-SNAPSHOT"
-description = "Demo project for Spring Boot"
 
 allprojects {
 	repositories {
-		// 阿里云 Maven 镜像加速下载
-		maven { url = uri("https://maven.aliyun.com/repository/public/") }
-		mavenCentral()
+		maven {
+			credentials {
+				username = project.findProperty("codeup.maven.username") as String? ?: ""
+				password = project.findProperty("codeup.maven.password") as String? ?: ""
+			}
+			url = uri("https://packages.aliyun.com/688503dbe94e043d2d0f969c/maven/repo-pxpmm")
+		}
+		maven {
+			url = uri("https://maven.aliyun.com/repository/public/")
+		}
+		maven { url = uri("https://repo.spring.io") }
 	}
+
 }
 
 subprojects {
 	apply(plugin = "org.jetbrains.kotlin.jvm")
 	apply(plugin = "org.jetbrains.kotlin.plugin.spring")
 	apply(plugin = "io.spring.dependency-management")
+	val springBootVersion = rootProject.libs.versions.spring.boot.get()
+	val jacksonVersion = rootProject.libs.versions.jackson.get()
+	val jooqVersion = rootProject.libs.versions.jooq.get()
+
 	dependencies {
 
 	}
+
 	extensions.configure<io.spring.gradle.dependencymanagement.dsl.DependencyManagementExtension> {
 		imports {
-			mavenBom("org.springframework.boot:spring-boot-dependencies:3.5.11")
+			mavenBom("org.springframework.boot:spring-boot-dependencies:${springBootVersion}")
+			mavenBom("com.fasterxml.jackson:jackson-bom:${jacksonVersion}")
+			mavenBom("org.jooq:jooq-bom:${jooqVersion}")
+			mavenBom("org.springframework.ai:spring-ai-bom:1.1.3")
 		}
 	}
+
 
 }
 

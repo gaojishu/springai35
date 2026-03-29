@@ -1,0 +1,17 @@
+package com.example.ai.agent.dto.req.auth
+
+import jakarta.validation.constraints.NotBlank
+
+data class AuthLoginReq(
+    @field:NotBlank(message = "账号不能为空")
+    val username: String?,
+
+    @field:NotBlank(message = "密码不能为空")
+    val password: String?,
+
+    @field:NotBlank(message = "验证码不能为空")
+    val captchaCode: String?,
+
+    @field:NotBlank(message = "验证码 UUID 不能为空")
+    val captchaUuid: String?
+)
